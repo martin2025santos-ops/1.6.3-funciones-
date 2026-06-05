@@ -1,0 +1,106 @@
+//Funcion Flecha 
+
+const saludar = () => {
+
+console.log("hola estudiantes");
+};
+
+saludar();
+ 
+//Funcion multiplicar
+
+const multiplicar = (numero1, numero2) => {
+    return numero1 * numero2;
+};
+
+console.log(multiplicar(5, 4));
+
+//Funcion simplificada
+
+const obtenerNombreCompleto = (nombre, apellido) => nombre + " " + apellido;
+
+console.log(obtenerNombreCompleto("Martin","Santos"));
+
+
+//Callback mostrar resultado
+
+const mostrarResultado = (resultado) => console.log(resultado);
+
+mostrarResultado("Hola")
+
+//Funcion calcular
+
+const mostrarResultado = (resultado) => console.log(resultado);
+
+const calcular = (numero1, numero2, funcionCallback) => {
+    let resultado = numero1 + numero2;
+    mifuncionCallback(resultado);
+};
+
+calcular(5, 3, mostrarResultado);
+
+//Ejercicio 3
+
+console.log("Inicio del programa");
+
+setTimeout(() => {
+    console.log("Han pasado 5 segundos");
+}, 5000);
+
+console.log("Fin del programa");
+
+
+//Ejercicio 4
+const contador = () => {
+let numero = 1;
+
+ const intervalo = setInterval(() => {
+ console.log(numero);
+
+if (numero === 10) {
+ clearInterval(intervalo);
+}
+
+numero++;
+}, 1000);
+};
+
+contador();
+
+
+//Ejercio 5
+
+let usuarioLogueado = true;
+
+let miPromesa = new Promise((resolve, reject) => {
+
+if (usuarioLogueado) {
+resolve("Usuario logueado correctamente");
+}
+else {
+reject("Error: usuario no logueado");
+}
+
+});
+
+miPromesa
+.then(valor  => console.log(valor))
+.catch(error => console.log(error));
+
+
+//Ejercio 6
+
+async function mensajeAsync() {
+
+let miPromesa = new Promise(resolve => {
+
+setTimeout(() => {
+resolve("finalizado");
+}, 3000);
+
+});
+
+console.log(await miPromesa);
+}
+
+mensajeAsync();
